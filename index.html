@@ -378,7 +378,7 @@ async function deleteCustomerMessage(id){
  if(!confirm("Delete this message permanently?"))return;
  const {error}=await supabaseClient.from("customer_messages").delete().eq("id",id);
  if(error){toast("Message could not be deleted: "+error.message);return}
- $("#modal").classList.remove("open");toast("Message deleted.");await loadAdminMessages();
+ $("#modal").classList.remove("show");toast("Message deleted.");await loadAdminMessages();
 }
 async function openCustomerProfile(userId){
  if(!isAdmin()||!supabaseClient){toast('Only the administrator can view customer profiles.');return}
