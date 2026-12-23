@@ -290,7 +290,7 @@ body{background:#fbf6ed;color:#261d17}header{background:rgba(255,250,242,.94);bo
 <script>
 const ADMIN_EMAIL="tabimadeofficial@gmail.com",WA="233574280061";
 const tabimadeInstalledApp=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;const supabaseClient=window.supabase?.createClient("https://bhgetupggnmcghjrvwnj.supabase.co","sb_publishable_YJjieDNFk3hPZam7MDe50A_t1sBO4AI",{auth:{persistSession:tabimadeInstalledApp,autoRefreshToken:true,detectSessionInUrl:true}})||null;
-setTimeout(()=>document.getElementById("brandIntro")?.remove(),2300);
+setTimeout(()=>document.getElementById("brandIntro")?.remove(),2600);
 
 const seed=[
 {id:1,title:"The Signature Kaftan",category:"Kaftan (Smart Casuals)",description:"A relaxed, refined silhouette with a considered finish. Made for effortless presence.",price:420,tag:"Signature",tone:"p2",images:[],home:true},
@@ -519,6 +519,27 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 @keyframes wordReveal{from{opacity:0;transform:translateY(12px);letter-spacing:.65em}to{opacity:1;transform:translateY(0);letter-spacing:.42em}}
 @keyframes progressRun{to{transform:scaleX(1)}}@keyframes orbitPulse{0%,100%{transform:scale(.96);opacity:.3}50%{transform:scale(1.04);opacity:.8}}@keyframes introFade{to{opacity:0;visibility:hidden;pointer-events:none}}
 </style><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));}</script>
+
+<style id="tabimade-clean-blur-intro">
+/* Keep every underlying logo/artwork hidden until the single intro has finished. */
+#brandIntro~*{visibility:hidden!important}
+#brandIntro .intro-orbit,
+#brandIntro .intro-name,
+#brandIntro .intro-tagline{display:none!important}
+#brandIntro .intro-progress{
+  display:block!important;
+  height:2px;width:112px;margin-top:28px;
+  background:#ffffff24;overflow:hidden;opacity:0;
+  animation:wordReveal .4s ease .25s forwards
+}
+#brandIntro .intro-progress span{
+  height:100%;display:block;background:linear-gradient(90deg,#a64f31,#e4a17d);
+  transform:scaleX(0);transform-origin:left;
+  animation:progressRun 1.9s ease .35s forwards
+}
+#brandIntro{animation:introFade .45s ease 2.05s forwards}
+#brandIntro .intro-logo-wrap{animation:logoReveal 1.35s ease both}
+</style>
 </body></html>
 <style>
 /* Real Tabimade campaign photography replaces the abstract mannequin illustration. */
