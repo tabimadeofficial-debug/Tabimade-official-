@@ -374,9 +374,11 @@ function addToBag(id){let p=products.find(x=>x.id===id);if(!p)return;let r=cart.
 function renderCart(){
  let count=cart.reduce((n,p)=>n+p.qty,0);if($("#bagCount"))$("#bagCount").textContent=count;if($("#dockBagCount"))$("#dockBagCount").textContent=count;
  if(!cart.length){
+  $("#cartTotal").style.display="none";
   $("#cartItems").innerHTML='<div class="cart-empty cart-empty-simple"><p>Nothing has been added to cart yet.</p></div>';
   $("#cartTotal").innerHTML='';return;
  }
+ $("#cartTotal").style.display="";
  $("#cartItems").innerHTML='<div class="cart-list-premium">'+cart.map(p=>`<article class="cart-product"><div class="cart-product-photo">${photo(p)}</div><div class="cart-product-info"><div class="eyebrow">TABIMADE ESSENTIALS</div><h3>${safe(p.title)}</h3><p class="cart-product-meta">${safe(p.category||'Selected piece')}</p><div class="cart-product-price">${money(p.price)}</div><div class="cart-product-actions"><div class="qty-premium"><button aria-label="Decrease quantity" onclick="qty(${p.id},-1)">−</button><span>${p.qty}</span><button aria-label="Increase quantity" onclick="qty(${p.id},1)">＋</button></div><button class="remove-item" onclick="qty(${p.id},-${p.qty})">Remove</button></div></div><div class="cart-line-total">${money(p.price*p.qty)}</div></article>`).join('')+'</div>';
  let total=cart.reduce((n,p)=>n+p.price*p.qty,0),units=cart.reduce((n,p)=>n+p.qty,0);
  $("#cartTotal").innerHTML=`<div class="cart-summary"><div class="eyebrow">THE DETAILS</div><h3>Order summary</h3><div class="summary-count">${units} ${units===1?'piece':'pieces'} selected</div><div class="summary-row"><span>Subtotal</span><strong>${money(total)}</strong></div><div class="summary-row"><span>Delivery</span><span class="delivery-pending">Confirmed with our team</span></div><div class="summary-divider"></div><div class="summary-row summary-grand"><span>Total</span><strong>${money(total)}</strong></div><button class="btn cart-checkout" onclick="checkout()">Continue to checkout <span>→</span></button><p class="summary-footnote">Final delivery details and payment are confirmed with the Tabimade team.</p><div class="summary-trust">✦ &nbsp; Personal service, every step of the way</div></div>`;
@@ -493,4 +495,7 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 #page-account #customerAccountPanel>.account-section:first-of-type{margin-top:8px}
 #page-gallery .page-intro{display:none!important}
 #page-account .account-editorial-intro p{display:none!important}
+
+@media(min-width:701px){.header-actions .header-nav-cart{display:flex!important;align-items:center;gap:7px;padding:8px 10px;background:transparent;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:none}.header-actions .header-nav-cart .dock-icon{width:30px;height:28px;display:flex;align-items:center;justify-content:center;position:relative}.header-actions .header-nav-cart svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.header-actions .header-nav-cart small{font-size:9px;font-weight:700}.header-actions .header-nav-cart i{position:absolute;right:-5px;top:-4px;font:700 9px var(--sans);font-style:normal;background:#ad4f2e;color:#fff;border:2px solid #211d19;border-radius:20px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}}
+#page-bag .cart-heading-row>div{display:none!important}#page-bag .cart-heading-row{justify-content:flex-end;margin-bottom:12px}
 </style>
