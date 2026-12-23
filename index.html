@@ -410,7 +410,13 @@ $("#galleryForm").addEventListener("submit",async function(e){
  finally{button.disabled=false;button.textContent="Publish to gallery ↗";}
 });
 
-$("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>{$("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#adminPublish").classList.toggle("hidden",b.dataset.adminTab!=="publish");$("#adminManage").classList.toggle("hidden",b.dataset.adminTab!=="manage");$("#adminGallery").classList.toggle("hidden",b.dataset.adminTab!=="gallery")}));
+Array.from(document.querySelectorAll("[data-admin-tab]")).forEach(b=>b.addEventListener("click",()=>{
+ Array.from(document.querySelectorAll("[data-admin-tab]")).forEach(x=>x.classList.toggle("active",x===b));
+ $("#adminPublish").classList.toggle("hidden",b.dataset.adminTab!=="publish");
+ $("#adminManage").classList.toggle("hidden",b.dataset.adminTab!=="manage");
+ $("#adminGallery").classList.toggle("hidden",b.dataset.adminTab!=="gallery");
+}));
+
 document.addEventListener("click",e=>{let b=e.target.closest("[data-gallery-delete]");if(b)deleteGalleryItem(b.dataset.galleryDelete)});$("#modalClose").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();updateAccount();initBackend();
 </script></body></html>
