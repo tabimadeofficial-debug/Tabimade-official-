@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#171713"><meta name="description" content="Tabimade Official — considered menswear, made to leave an impression.">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="/app-icon.svg"><link rel="apple-touch-icon" href="/app-icon.svg"><meta name="description" content="Tabimade Official — considered menswear, made to leave an impression.">
 <title>TABIMADE OFFICIAL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -287,7 +287,7 @@ body{background:#fbf6ed;color:#261d17}header{background:rgba(255,250,242,.94);bo
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const ADMIN_EMAIL="tabimadeofficial@gmail.com",WA="233574280061";
-const supabaseClient=window.supabase?.createClient("https://bhgetupggnmcghjrvwnj.supabase.co","sb_publishable_YJjieDNFk3hPZam7MDe50A_t1sBO4AI",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})||null;
+const tabimadeInstalledApp=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;const supabaseClient=window.supabase?.createClient("https://bhgetupggnmcghjrvwnj.supabase.co","sb_publishable_YJjieDNFk3hPZam7MDe50A_t1sBO4AI",{auth:{persistSession:tabimadeInstalledApp,autoRefreshToken:true,detectSessionInUrl:true}})||null;
 setTimeout(()=>document.getElementById("brandIntro")?.remove(),4400);
 
 const seed=[
@@ -416,7 +416,7 @@ function setAuthMode(mode){authMode=mode;const labels={signin:"Sign in <span>↗
 $("#authModeBtn").addEventListener("click",()=>setAuthMode(authMode==="signup"?"signin":"signup"));
 $("#forgotPasswordBtn").addEventListener("click",()=>setAuthMode("reset"));
 $("#changePasswordBtn").addEventListener("click",()=>{$("#gate").classList.remove("gone");$("#email").value=user?.email||"";$("#password").value="";setAuthMode("update")});
-async function refreshUser(session){let u=session?.user||null;user=u?{id:u.id,email:u.email,name:u.user_metadata?.full_name||u.email?.split("@")[0],phone:u.user_metadata?.phone||"",role:u.app_metadata?.role||"customer"}:null;updateAccount();setupNotificationStream();if(user){$("#gate").classList.add("gone");}}
+async function refreshUser(session){let u=session?.user||null;user=u?{id:u.id,email:u.email,name:u.user_metadata?.full_name||u.email?.split("@")[0],phone:u.user_metadata?.phone||"",role:u.app_metadata?.role||"customer"}:null;updateAccount();setupNotificationStream();$("#gate").classList.add("gone");}
 let notificationChannel=null;
 async function loadUserNotifications(){if(!user||!supabaseClient)return;const {data,error}=await supabaseClient.from("notifications").select("id,title,message,read_at,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(12);if(error)return;const html=(data||[]).map(n=>'<article class="account-data-card"><div class="data-row"><strong>'+safe(n.title)+'</strong><small>'+new Date(n.created_at).toLocaleString()+'</small></div><p>'+safe(n.message)+'</p></article>').join("")||'<p class="muted">You are all caught up.</p>';const el=$("#accountNotifications");if(el)el.innerHTML=html;}
 function setupNotificationStream(){if(notificationChannel&&supabaseClient){supabaseClient.removeChannel(notificationChannel);notificationChannel=null}if(!user||!supabaseClient)return;loadUserNotifications();notificationChannel=supabaseClient.channel("notifications-"+user.id).on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications",filter:"user_id=eq."+user.id},payload=>{const n=payload.new||{};toast((n.title||"New notification")+(n.message?": "+n.message:""));if("Notification" in window&&Notification.permission==="granted")new Notification(n.title||"Tabimade",{body:n.message||"You have a new update."});loadUserNotifications()}).subscribe();}
