@@ -550,6 +550,35 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 #adminAccountActions{display:none!important}
 #page-account #adminAccountPanel .admin-account-settings{margin-top:22px;padding-top:18px;border-top:1px solid #ffffff22}
 #page-account #adminAccountPanel #signOut{width:100%;padding:14px 18px;background:#a94d2b;color:#fff;border:1px solid #a94d2b;font-weight:800}
+</style><style id="tabimade-slogan-float-fix">
+#page-home .hero-copy h1{
+  display:block!important;
+  color:#f5eee3!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-family:var(--serif)!important;
+  font-style:normal!important;
+  font-weight:500!important;
+  letter-spacing:-.055em!important;
+  line-height:.98!important;
+  animation:tabimadeSloganFloat 6.8s ease-in-out infinite!important;
+  transform:translate3d(0,0,0);
+  will-change:transform;
+  text-shadow:0 2px 22px #0002;
+}
+#page-home .hero-copy h1 em{
+  color:inherit!important;
+  font:inherit!important;
+  font-style:normal!important;
+  letter-spacing:inherit!important;
+}
+@keyframes tabimadeSloganFloat{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(0,-4px,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-home .hero-copy h1{animation:none!important;transform:none!important}
+}
 </style></body></html>
 <style>
 /* Real Tabimade campaign photography replaces the abstract mannequin illustration. */
