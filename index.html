@@ -97,6 +97,8 @@ footer{border-top:1px solid var(--line);padding:38px clamp(20px,6vw,90px);displa
 #gate .password-eye:hover{background:#a9563712;color:#a95637}
 #gate .password-eye:focus-visible{outline:2px solid #a95637;outline-offset:2px}
 @keyframes logoReveal{0%{opacity:0;filter:blur(14px)}100%{opacity:1;filter:blur(0)}}
+/* Minimal opening: keep the soft logo blur, remove the orbit and loading sequence. */
+#brandIntro .intro-orbit,#brandIntro .intro-progress{display:none!important}
 </style>
 <style>
 :root{--accent:#b75f3c;--accent2:#d88962;--blush:#f7edf0;--blush2:#fff8fa;--paper:#fbf8f5;--gold:#c47a54;--gold2:#e6a17c;--line:rgba(255,255,255,.13)}
@@ -288,7 +290,7 @@ body{background:#fbf6ed;color:#261d17}header{background:rgba(255,250,242,.94);bo
 <script>
 const ADMIN_EMAIL="tabimadeofficial@gmail.com",WA="233574280061";
 const tabimadeInstalledApp=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;const supabaseClient=window.supabase?.createClient("https://bhgetupggnmcghjrvwnj.supabase.co","sb_publishable_YJjieDNFk3hPZam7MDe50A_t1sBO4AI",{auth:{persistSession:tabimadeInstalledApp,autoRefreshToken:true,detectSessionInUrl:true}})||null;
-setTimeout(()=>document.getElementById("brandIntro")?.remove(),4400);
+setTimeout(()=>document.getElementById("brandIntro")?.remove(),2300);
 
 const seed=[
 {id:1,title:"The Signature Kaftan",category:"Kaftan (Smart Casuals)",description:"A relaxed, refined silhouette with a considered finish. Made for effortless presence.",price:420,tag:"Signature",tone:"p2",images:[],home:true},
@@ -506,7 +508,7 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 #page-admin .admin-data-card .admin-order-actions select{background:#fff;color:#111;border:1px solid #bbb}
 @media(max-width:640px){.admin-workspace-launch{min-height:230px}.admin-workspace-shortcuts button{width:100%}.admin-account-settings button{flex:1}}
 </style><style id="tabimade-urgent-call-style">.urgent-call-button{display:block;margin-top:14px!important;background:#b42318!important;border:1px solid #b42318!important;color:#fff!important;font-weight:800!important;letter-spacing:.06em}.urgent-call-button:disabled{opacity:.82;cursor:not-allowed}</style><style id="tabimade-opening-animation-restored">/* Opening sequence */
-#brandIntro{position:fixed;inset:0;z-index:3000;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;animation:introFade .85s ease 3.45s forwards}
+#brandIntro{position:fixed;inset:0;z-index:3000;background:#080808;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff;animation:introFade .55s ease 1.65s forwards}
 .intro-logo-wrap{width:clamp(150px,25vw,245px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #ffffff30,0 0 55px #ffffff20;animation:logoReveal 1.35s cubic-bezier(.2,.8,.2,1) both}
 .intro-logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 .intro-name{font:600 12px var(--sans);letter-spacing:.42em;margin:32px 0 10px;opacity:0;animation:wordReveal .8s ease .85s forwards}
