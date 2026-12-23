@@ -326,7 +326,7 @@ function renderAdminGallery(){
  const root=$("#adminGalleryItems");if(!root)return;
  root.innerHTML=galleryItems.map(function(item){
   const media=item.media_type==="video"?'<video src="'+safe(item.media_url)+'" muted playsinline></video>':'<img src="'+safe(item.media_url)+'" alt="'+safe(item.title)+'">';
-  return '<div class="admin-product">'+media+'<div><strong>'+safe(item.title)+'</strong><small class="muted">'+(item.media_type==="video"?"Video":"Image")+' · Published</small></div><button class="btn btn-wine btn-sm" onclick="deleteGalleryItem(\''+item.id+'\')">Delete</button></div>';
+  return '<div class="admin-product">'+media+'<div><strong>'+safe(item.title)+'</strong><small class="muted">'+(item.media_type==="video"?"Video":"Image")+' · Published</small></div><button class="btn btn-wine btn-sm" data-gallery-delete="'+item.id+'"">Delete</button></div>';
  }).join("")||'<p class="muted">No gallery uploads yet.</p>';
 }
 async function deleteGalleryItem(id){
@@ -411,7 +411,7 @@ $("#galleryForm").addEventListener("submit",async function(e){
 });
 
 $$$("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>{$("[data-admin-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#adminPublish").classList.toggle("hidden",b.dataset.adminTab!=="publish");$("#adminManage").classList.toggle("hidden",b.dataset.adminTab!=="manage");$("#adminGallery").classList.toggle("hidden",b.dataset.adminTab!=="gallery")}));
-$("#modalClose").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("click",e=>{let b=e.target.closest("[data-gallery-delete]");if(b)deleteGalleryItem(b.dataset.galleryDelete)});$("#modalClose").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
 $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();updateAccount();initBackend();
 </script></body></html>
 <style>
