@@ -510,3 +510,47 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 #page-admin .admin-tabs button.active{background:#a94f32;border-color:#c87959;color:#fff}
 @media(max-width:700px){#page-admin .page-intro{padding:30px 22px;margin-left:0;margin-right:0}#page-admin .page-intro h1{font-size:clamp(38px,11vw,56px)}}
 </style>
+<style id="tabimade-admin-inbox-redesign">
+#page-admin,#page-admin-messages{background:#f4f4f2;color:#111}
+#page-admin .page-intro,#page-admin-messages .page-intro{min-height:390px;display:flex;flex-direction:column;justify-content:center;padding:clamp(44px,8vw,110px);margin:0;background:#111!important;color:#fff!important;border:0;border-radius:0}
+#page-admin .page-intro .eyebrow,#page-admin-messages .page-intro .eyebrow{color:#cfcfcf!important;letter-spacing:.2em}
+#page-admin .page-intro h1,#page-admin-messages .page-intro h1{font-size:clamp(58px,9vw,116px);line-height:.94;letter-spacing:-.065em;color:#fff!important;max-width:1100px;margin:24px 0;font-weight:800}
+#page-admin .page-intro .muted,#page-admin-messages .page-intro .muted{color:#d0d0d0!important;font-size:16px}
+#page-admin .content,#page-admin-messages .content{background:#f4f4f2;color:#111;padding:clamp(22px,4vw,54px)}
+#page-admin .admin-head h2,#page-admin-messages .admin-head h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.045em;color:#111}
+#page-admin .admin-tabs{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}
+#page-admin .admin-tabs button{background:#fff;color:#111;border:1px solid #d4d4d1;border-radius:3px;padding:17px 23px;font-weight:750;box-shadow:0 5px 0 #c9c9c5,0 10px 18px #0000000c;transition:transform .2s,box-shadow .2s}
+#page-admin .admin-tabs button:active{transform:translateY(4px);box-shadow:0 1px 0 #c9c9c5}
+#page-admin .admin-tabs button.active{background:#111;color:#fff;border-color:#111;box-shadow:0 5px 0 #555,0 12px 22px #0002}
+#page-admin .admin-panel{background:#fff;border:1px solid #ddd;border-radius:5px;padding:clamp(22px,4vw,48px);box-shadow:0 18px 42px #00000012}
+#page-admin .btn,#page-admin .admin-entry{background:#111!important;color:#fff!important;border:1px solid #111!important;border-radius:3px;box-shadow:0 5px 0 #555,0 10px 18px #0002}
+#adminAccountActions .admin-entry{width:100%;padding:20px;text-align:left;font-size:15px;letter-spacing:.02em}
+#adminAccountPanel .admin-dashboard-link{background:#111!important;color:#fff!important;border-color:#111!important;box-shadow:0 5px 0 #555,0 10px 18px #0002}
+#page-admin-messages .page-intro{min-height:330px}
+.admin-inbox-content{min-height:420px}
+.inbox-toolbar{display:flex;justify-content:space-between;gap:16px;padding:18px 4px;border-bottom:1px solid #cfcfcb;font-size:11px;font-weight:800;letter-spacing:.16em}
+.admin-inbox-list{display:grid;gap:15px;padding-top:22px;perspective:1200px}
+.inbox-message-card{width:100%;display:grid;grid-template-columns:8px minmax(0,1fr) auto 18px;align-items:center;gap:18px;text-align:left;padding:22px 24px;background:linear-gradient(145deg,#fff,#f0f0ee);color:#111;border:1px solid #ddd;border-radius:5px;box-shadow:0 7px 0 #d1d1ce,0 16px 28px #00000012;cursor:pointer;transition:transform .22s,box-shadow .22s}
+.inbox-message-card:hover{transform:translateY(-4px) rotateX(1deg);box-shadow:0 10px 0 #c5c5c1,0 24px 38px #00000018}
+.inbox-card-mark{height:54px;width:5px;background:#bcbcb8;border-radius:4px}
+.inbox-message-card.is-unread .inbox-card-mark{background:#111}
+.inbox-card-main{display:grid;gap:7px;min-width:0}
+.inbox-card-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inbox-card-top strong{font-size:16px;font-weight:800}
+.inbox-card-top em{font-size:9px;font-style:normal;text-transform:uppercase;letter-spacing:.12em;padding:5px 8px;border:1px solid #ccc}
+.inbox-card-subject{font-size:13px;font-weight:700;color:#555}
+.inbox-card-preview{font-size:13px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:700px}
+.inbox-message-card time{font-size:11px;color:#777;white-space:nowrap}
+.inbox-chevron{font-size:19px;font-weight:800}
+.inbox-empty{padding:50px 24px;text-align:center;background:#fff;border:1px solid #ddd;box-shadow:0 7px 0 #d1d1ce,0 16px 28px #00000012;font-weight:700}
+.inbox-detail h2{font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;margin:14px 0}
+.inbox-sender{display:flex;gap:12px;flex-wrap:wrap;color:#777;font-size:12px;padding-bottom:18px;border-bottom:1px solid #ddd}
+.inbox-message-body{margin:22px 0;padding:24px;background:linear-gradient(145deg,#fff,#f0f0ee);border:1px solid #ddd;box-shadow:0 6px 0 #d1d1ce,0 14px 24px #00000012}
+.inbox-message-body small,.inbox-reply-label{font-size:10px;font-weight:800;letter-spacing:.15em}
+.inbox-message-body p{white-space:pre-wrap;line-height:1.7;color:#333}
+.inbox-detail textarea{width:100%;min-height:130px;margin-top:10px;padding:16px;border:1px solid #ccc;background:#fff;color:#111}
+.inbox-detail-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.inbox-detail-actions .btn{padding:13px 20px}
+#modal .modal-card{box-shadow:0 28px 80px #0005;border:1px solid #ddd}
+@media(max-width:650px){#page-admin .page-intro,#page-admin-messages .page-intro{min-height:300px;padding:42px 24px}#page-admin .page-intro h1,#page-admin-messages .page-intro h1{font-size:clamp(48px,13vw,72px)}.inbox-message-card{grid-template-columns:6px minmax(0,1fr) 16px;gap:12px;padding:17px 14px}.inbox-message-card time{grid-column:2;grid-row:2}.inbox-chevron{grid-column:3;grid-row:1}.inbox-card-preview{max-width:68vw}.inbox-detail-actions .btn{flex:1}}
+</style>
