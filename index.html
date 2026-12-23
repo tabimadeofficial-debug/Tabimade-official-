@@ -445,4 +445,54 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 /* Real Tabimade campaign photography replaces the abstract mannequin illustration. */
 .hero-art{background:#33251f!important;isolation:isolate}.hero-art:before{z-index:1;pointer-events:none;background:linear-gradient(90deg,#24191266,transparent 42%),linear-gradient(0deg,#17120f66,transparent 35%)!important}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;display:block}.hero-model{display:none!important}.hero-seal,.hero-side-caption{z-index:2}
 @media(max-width:680px){.hero-art{min-height:440px!important}.hero-photo{object-position:center 28%}}
+
+/* Premium emerald account dashboard */
+#gate{background:#061c16;grid-template-columns:minmax(0,1.02fr) minmax(440px,.98fr);isolation:isolate}
+#gate:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 72% 12%,#1e765044,transparent 38%),radial-gradient(ellipse at 15% 90%,#0b4b35aa,transparent 42%)}
+#gate .gate-art{background:linear-gradient(145deg,#0b4935 0%,#062b20 48%,#041811 100%)}
+#gate .gate-art:before{background:linear-gradient(90deg,transparent 40%,#04181188),radial-gradient(ellipse at 48% 32%,#70c99a55,transparent 48%),linear-gradient(145deg,#0c5b3e33,#031a13aa)}
+#gate .gate-figure{background:linear-gradient(105deg,#061b14,#1d5940 43%,#082318 75%);box-shadow:30px 15px 100px #0009}
+#gate .gate-figure:before{background:#b99d80}
+#gate .gate-vertical{color:#e2f5e9;text-shadow:0 4px 30px #0008}
+#gate .gate-caption{color:#c3e3d0}
+#gate .gate-panel{position:relative;background:linear-gradient(145deg,#0a2a20f5,#071d16f8);padding:clamp(22px,5vw,70px);overflow:hidden}
+#gate .gate-panel:before{content:"";position:absolute;inset:18px;border:1px solid #8de0b02a;border-radius:28px;pointer-events:none}
+#gate .gate-inner{position:relative;width:min(100%,470px);padding:clamp(24px,4vw,46px);border:1px solid #a7e8c13a;border-radius:24px;background:linear-gradient(145deg,#123d2dcc,#0a281fef);box-shadow:0 35px 90px #0008,inset 0 1px #ffffff17;backdrop-filter:blur(22px)}
+#gate .gate-inner:before{content:"TABIMADE  /  PRIVATE ACCOUNT";display:block;font:800 9px var(--sans);letter-spacing:.24em;color:#9bd9b2;margin:0 0 24px}
+#gate .monogram{border-color:#8cd8a8!important;box-shadow:0 0 0 6px #4aa87820,0 10px 30px #0005}
+#gate .brandline{color:#9de0b6;margin:16px 0 25px;letter-spacing:.26em}
+#gate .gate-inner h1{font-size:clamp(39px,4.5vw,57px);color:#f1fff5}
+#gate .gate-inner h1 em{color:#8ee0ad}
+#gate .gate-inner p{color:#b5cdbd}
+#gate .field label{color:#b6dfc4}
+#gate .field input{background:#061c16;border:1px solid #a1d8b52d;border-radius:10px;color:#f4fff7;padding:16px 17px;box-shadow:inset 0 1px 5px #0003}
+#gate .field input::placeholder{color:#789888}
+#gate .field input:focus{border-color:#6bd393;box-shadow:0 0 0 3px #5cc98520}
+#gate .gate-actions{gap:11px}
+#gate .gate-actions .btn{border-radius:10px;min-height:52px}
+#gate .gate-actions .btn:first-child{background:linear-gradient(135deg,#a6edbd,#39b96e 55%,#16834a);color:#062116;border:1px solid #baf5cd;box-shadow:0 5px 0 #07532f,0 14px 28px #0004}
+#gate .gate-actions .btn:first-child:hover{box-shadow:0 8px 0 #07532f,0 18px 34px #0005}
+#gate .gate-actions .btn-dark{background:#0a241a;color:#dff6e7;border:1px solid #91cbaa55;box-shadow:none}
+#gate .auth-mode{color:#9ce5b5!important;font-weight:700;letter-spacing:.03em}
+#gate .gate-note{color:#91b4a0!important}
+#gate #authFeedback{padding:10px 12px;border-radius:8px;background:#061c1680}
+@media(max-width:800px){
+ #gate{grid-template-columns:1fr;grid-template-rows:minmax(145px,22svh) 1fr;overflow:auto}
+ #gate .gate-art{min-height:145px}
+ #gate .gate-figure{width:24%;height:115%;left:38%;bottom:-40%}
+ #gate .gate-vertical{font-size:24px;right:7%;top:12%}
+ #gate .gate-caption{left:7%;bottom:14%;font-size:8px}
+ #gate .gate-panel{padding:18px 16px 28px;align-items:flex-start}
+ #gate .gate-panel:before{inset:8px;border-radius:18px}
+ #gate .gate-inner{padding:24px 21px;width:min(100%,480px);margin:0 auto}
+ #gate .gate-inner:before{margin-bottom:18px}
+ #gate .brandline{margin:12px 0 18px}
+ #gate .gate-inner h1{font-size:42px}
+}
+@media(max-width:420px){
+ #gate .gate-inner{padding:21px 17px}
+ #gate .gate-actions{flex-direction:column}
+ #gate .gate-actions .btn{width:100%}
+}
+
 </style>
