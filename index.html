@@ -739,7 +739,38 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 #page-admin .admin-data-card .status-pill{color:#111;border-color:#bbb}
 #page-admin .admin-data-card .admin-order-actions select{background:#fff;color:#111;border:1px solid #bbb}
 @media(max-width:640px){.admin-workspace-launch{min-height:230px}.admin-workspace-shortcuts button{width:100%}.admin-account-settings button{flex:1}}
-</style><style id="tabimade-urgent-call-style">.urgent-call-button{display:block;margin-top:14px!important;background:#b42318!important;border:1px solid #b42318!important;color:#fff!important;font-weight:800!important;letter-spacing:.06em}.urgent-call-button:disabled{opacity:.82;cursor:not-allowed}</style><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));}</script>
+</style><style id="tabimade-urgent-call-style">.urgent-call-button{display:block;margin-top:14px!important;background:#b42318!important;border:1px solid #b42318!important;color:#fff!important;font-weight:800!important;letter-spacing:.06em}.urgent-call-button:disabled{opacity:.82;cursor:not-allowed}</style><script>if("serviceWorker" in navigator){
+ let tabimadeUpdateReloading=false,tabimadeUpdatePending=false;
+ const showTabimadeUpdate=()=>{
+  let toast=document.getElementById("tabimade-update-toast");
+  if(!toast){toast=document.createElement("div");toast.id="tabimade-update-toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");toast.textContent="A new Tabimade update is ready. Refreshing…";Object.assign(toast.style,{position:"fixed",left:"50%",bottom:"calc(22px + env(safe-area-inset-bottom, 0px))",transform:"translateX(-50%)",zIndex:"99999",padding:"13px 20px",borderRadius:"999px",background:"#171713",color:"#fff",font:"600 12px Manrope,Arial,sans-serif",letterSpacing:".02em",boxShadow:"0 8px 30px #0003",maxWidth:"calc(100vw - 32px)",textAlign:"center",opacity:"0",transition:"opacity .2s ease"});document.body.appendChild(toast);requestAnimationFrame(()=>toast.style.opacity="1");}
+ };
+ const safeToRefresh=()=>!document.querySelector("#page-checkout:not(.hidden),#checkoutPage:not(.hidden),[data-payment-processing='true']")&&!document.querySelector("form:has(input:focus),form:has(textarea:focus),form:has(select:focus)");
+ const applyTabimadeUpdate=()=>{
+  if(tabimadeUpdateReloading||!tabimadeUpdatePending||!safeToRefresh())return;
+  tabimadeUpdateReloading=true;showTabimadeUpdate();
+  setTimeout(()=>window.location.reload(),1100);
+ };
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("/service-worker.js").then(reg=>{
+   const watch=worker=>{
+    if(!worker)return;
+    worker.addEventListener("statechange",()=>{
+     if(worker.state==="installed"&&navigator.serviceWorker.controller){tabimadeUpdatePending=true;showTabimadeUpdate();applyTabimadeUpdate();}
+    });
+   };
+   if(reg.waiting&&navigator.serviceWorker.controller){tabimadeUpdatePending=true;showTabimadeUpdate();applyTabimadeUpdate();}
+   reg.addEventListener("updatefound",()=>watch(reg.installing));
+   const check=()=>reg.update().catch(()=>{});
+   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check();});
+   window.addEventListener("focus",check);
+  }).catch(()=>{});
+ });
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(!tabimadeUpdatePending)return;
+  applyTabimadeUpdate();
+ });
+}</script>
 
 
 <style id="tabimade-story-visibility-and-contrast">
