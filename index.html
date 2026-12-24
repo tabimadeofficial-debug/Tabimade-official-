@@ -385,6 +385,51 @@ body{background:#fbf6ed;color:#261d17}header{background:rgba(255,250,242,.94);bo
 @keyframes tabimadeAdded{0%{transform:scale(1)}45%{transform:scale(1.055)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.product-info .add-btn,.product-info .add-btn.is-added{animation:none!important;transition:none!important}}
 </style>
+<style id="tabimade-auth-links-emerald">
+/* Clear, high-contrast account links */
+#gate #authModeBtn,
+#gate #forgotPasswordBtn{
+  display:block;
+  width:100%;
+  min-height:46px;
+  margin:10px 0 0;
+  padding:14px 16px;
+  border:1px solid #16834b;
+  border-radius:4px;
+  background:linear-gradient(135deg,#073d27,#0b5b36);
+  color:#eafff1;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.13em;
+  line-height:1.4;
+  text-align:center;
+  text-transform:uppercase;
+  opacity:1;
+  visibility:visible;
+  position:relative;
+  z-index:3;
+  cursor:pointer;
+  box-shadow:0 5px 18px #008a4a25;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+#gate #authModeBtn:hover,
+#gate #forgotPasswordBtn:hover{
+  background:linear-gradient(135deg,#087443,#0d9655);
+  border-color:#35d17d;
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 8px 22px #00a85a35;
+}
+#gate #authModeBtn:focus-visible,
+#gate #forgotPasswordBtn:focus-visible{
+  outline:2px solid #55e995;
+  outline-offset:3px;
+}
+#gate .gate-form{display:flex;flex-direction:column;align-items:stretch}
+#gate .gate-note{order:5}
+#gate #authModeBtn{order:3}
+#gate #forgotPasswordBtn{order:4}
+</style>
 </head>
 <body>
 
