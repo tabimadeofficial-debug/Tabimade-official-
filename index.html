@@ -477,7 +477,7 @@ const seed=[
 {id:12,title:"The Classic Kaftan",category:"Kaftan (Smart Casuals)",description:"A timeless cut designed for ease, confidence and presence.",price:440,tag:"Signature",tone:"p3",images:[],home:true}
 ];
 let products=(()=>{try{return JSON.parse(localStorage.getItem("tabimadeProducts"))||[...seed]}catch(e){return [...seed]}})(),cart=[],user=null,selectedFiles=[],coverIndex=0,orders=0,requests=0;
-const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 async function loadSharedProducts(){if(!supabaseClient)return;try{let {data,error}=await supabaseClient.from("products").select("id,name,description,price,image_urls,category_id,is_featured,is_published,categories(name)").eq("is_published",true).order("created_at",{ascending:false});if(error)throw error;products=(data||[]).map((p,i)=>({id:i+1,dbId:p.id,title:p.name,category:p.categories?.name||"Menswear",description:p.description||"",price:Number(p.price),tag:p.is_featured?"Featured":"Tabimade",tone:"",images:p.image_urls||[],home:!!p.is_featured,placement:p.is_featured?"home":"shop"}));renderProducts();}catch(err){console.warn("Product catalogue unavailable",err);toast("We couldn't load the live collection. Please refresh shortly.")}}
 
 let galleryItems=[];
