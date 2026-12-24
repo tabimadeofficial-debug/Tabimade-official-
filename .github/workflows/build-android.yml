@@ -45,6 +45,7 @@ jobs:
               cairosvg.svg2png(bytestring=svg.encode(),write_to=f'android/app/src/main/res/mipmap-{density}/ic_launcher.png',output_width=size,output_height=size)
           PY
       - name: Build installable APK
+        working-directory: android
         run: gradle --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
