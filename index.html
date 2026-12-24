@@ -768,10 +768,16 @@ $("#year").textContent=new Date().getFullYear();renderProducts();renderCart();up
 .hero-art{background:#33251f!important;isolation:isolate}.hero-art:before{z-index:1;pointer-events:none;background:linear-gradient(90deg,#24191266,transparent 42%),linear-gradient(0deg,#17120f66,transparent 35%)!important}.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;display:block}.hero-model{display:none!important}.hero-seal,.hero-side-caption{z-index:2}
 @media(max-width:680px){.hero-art{min-height:440px!important}.hero-photo{object-position:center 28%}}
 
-/* Restrained green accent: change only the two authentication action buttons. */
-#gate .gate-actions .btn:first-child{background:linear-gradient(135deg,#8fcea5,#39875a 58%,#236640);color:#fff;border:1px solid #a9dfba;box-shadow:0 4px 0 #17482d,0 10px 22px #0002}
+/* Restore the approved gold-and-black authentication controls; remove the green flash. */
+#gate .gate-actions .btn:first-child{background:linear-gradient(120deg,#d8bd85,#a9854d)!important;color:#171713!important;border:1px solid #c5a66d!important;box-shadow:0 8px 22px #b58d4a30!important}
 #gate .gate-actions .btn:first-child:hover{filter:brightness(1.06)}
-#gate .gate-actions .btn.btn-dark{background:linear-gradient(135deg,#315f43,#20452f);color:#fff;border:1px solid #79a98a;box-shadow:0 4px 0 #173724,0 9px 20px #0002}
+#gate .gate-actions .btn.btn-dark{background:linear-gradient(120deg,#37372f,#24241f)!important;color:#f4f0e8!important;border:1px solid #ffffff25!important;box-shadow:0 8px 20px #0003!important}
+/* Remove Android/browser tap tint and keep a clear, brand-coloured keyboard focus state. */
+button,a,[role="button"],input[type="submit"],input[type="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input[type="submit"]:focus-visible,input[type="button"]:focus-visible{outline:2px solid #c5a66d;outline-offset:3px}
+button:active,a:active,[role="button"]:active{-webkit-tap-highlight-color:transparent}
+/* The intro remains animated but must never intercept an underlying control tap. */
+#tabimade-brand-intro{pointer-events:none!important}
 
 
 /* Tabimade private-client editorial account experience */
