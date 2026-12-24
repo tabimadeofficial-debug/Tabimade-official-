@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           SDKMANAGER=""
-          for candidate in "${ANDROID_HOME:-}/cmdline-tools/latest/bin/sdkmanager" "${ANDROID_SDK_ROOT:-}/cmdline-tools/latest/bin/sdkmanager" "${ANDROID_HOME:-}/tools/bin/sdkmanager"; do
+          for candidate in "/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager" "${ANDROID_HOME:-}/cmdline-tools/latest/bin/sdkmanager" "${ANDROID_SDK_ROOT:-}/cmdline-tools/latest/bin/sdkmanager" "${ANDROID_HOME:-}/tools/bin/sdkmanager"; do
             if [ -x "$candidate" ]; then SDKMANAGER="$candidate"; break; fi
           done
           if [ -z "$SDKMANAGER" ]; then
@@ -31,7 +31,9 @@ jobs:
             find /usr/local/lib/android /opt -path '*/bin/sdkmanager' -type f 2>/dev/null | head -10
             exit 1
           fi
-          yes | "$SDKMANAGER" --licenses >/dev/null
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          set -o pipefail
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
       - name: Generate monochrome launcher icons
         run: |
