@@ -1134,6 +1134,68 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-custom-scr
 #menuAuthAction.menu-auth-action:after{content:"↗";font-size:14px}
 #menuAuthAction.menu-auth-action:hover{background:#b94b42;border-color:#c66a5e;color:#fff}
 </style>
+
+<style id="tabimade-account-identity-and-cart-contrast">
+/* One unified wine-and-black account access panel; the messaging room keeps its own ivory palette. */
+#page-account .customer-account-settings{
+ background:linear-gradient(135deg,#54252b 0%,#351d22 58%,#17191d 100%)!important;
+ border:1px solid #98535a!important;
+ border-radius:12px 12px 0 0!important;
+ color:#fff!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important;
+ align-items:center!important;
+ gap:22px 34px!important;
+}
+#page-account .customer-account-settings .account-main-profile-note{grid-column:1;grid-row:1}
+#page-account .customer-account-settings .account-main-profile-note .eyebrow{color:#e6b8ad!important}
+#page-account .customer-account-settings .account-main-profile-note h2{color:#fff!important}
+#page-account .customer-account-settings .account-main-profile-note p{color:#e8d9d8!important}
+#page-account .customer-account-settings .account-identity-merged{
+ grid-column:2;grid-row:1;min-width:0;padding:20px 22px;
+ background:linear-gradient(145deg,#27191d,#17191d);
+ border:1px solid #875057;border-radius:9px;
+}
+#page-account .customer-account-settings .account-identity-merged .account-profile-kicker,
+#page-account .customer-account-settings .account-identity-merged .eyebrow{color:#d9aaa2!important}
+#page-account .customer-account-settings .account-identity-merged .account-avatar{background:#7e343d!important;color:#fff!important;border:1px solid #c17b7b}
+#page-account .customer-account-settings .account-identity-merged #accountName{color:#fff!important}
+#page-account .customer-account-settings .account-identity-merged #accountEmail,
+#page-account .customer-account-settings .account-identity-merged .account-profile-details{color:#e5d5d3!important}
+#page-account #customerSignOut{display:none!important}
+#page-account #customerAccountPanel>#customerMessageCenter{border-top:3px solid #c79b70!important}
+.bag-btn{
+ background:linear-gradient(120deg,#e3c58b,#bd965b)!important;
+ color:#171713!important;border:2px solid #f4dba9!important;
+ box-shadow:0 0 0 2px #171713,0 5px 18px #c69d5b55!important;
+ font-weight:900!important;position:relative;z-index:2;
+}
+.bag-btn .bag-count{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:20px;background:#54252b!important;color:#fff!important;font-weight:900!important}
+body.theme-dark .bag-btn{background:linear-gradient(120deg,#f0d59c,#c49a5d)!important;color:#171713!important;border-color:#ffe7b6!important;box-shadow:0 0 0 2px #080a0d,0 6px 22px #e0b76b66!important}
+@media(max-width:700px){
+ #page-account .customer-account-settings{grid-template-columns:1fr!important;gap:16px!important}
+ #page-account .customer-account-settings .account-main-profile-note,
+ #page-account .customer-account-settings .account-identity-merged{grid-column:1;grid-row:auto}
+ #page-account .customer-account-settings .account-identity-merged{padding:17px}
+}
+</style>
+<script id="tabimade-merge-account-identity">
+(()=>{
+ const mergeIdentity=()=>{
+  const panel=document.querySelector('#page-account .customer-account-settings');
+  const side=document.querySelector('#page-account .account-side');
+  if(!panel||!side||panel.querySelector('.account-identity-merged'))return;
+  const identity=document.createElement('div');
+  identity.className='account-identity-merged';
+  ['.account-profile-kicker','#accountAvatarInitial','#accountRoleLabel','#accountName','#accountEmail','#accountProfileDetails']
+   .forEach(sel=>{const el=side.querySelector(sel);if(el)identity.appendChild(el)});
+  const note=panel.querySelector('.account-main-profile-note');
+  if(note)note.insertAdjacentElement('afterend',identity);else panel.prepend(identity);
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mergeIdentity,{once:true});else mergeIdentity();
+})();
+</script>
+
 </body></html>
 <style id="tabimade-published-collection-contrast">
 /* Published collection is a permanent dark showcase in both site themes. */
