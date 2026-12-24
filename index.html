@@ -465,6 +465,35 @@ body{background:#fbf6ed;color:#261d17}header{background:rgba(255,250,242,.94);bo
  #tabimade-brand-intro .intro-loader span{animation:none!important;transform:none!important;width:100%}
 }
 </style>
+<style id="tabimade-synchronized-intro-reveal">
+/* Logo, loading line and signature reveal together as one opening moment. */
+@keyframes tabimadeSynchronizedReveal{
+  0%{opacity:0;filter:blur(9px);transform:translate3d(0,7px,0)}
+  100%{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
+}
+#tabimade-brand-intro .intro-mark{animation:none!important}
+#tabimade-brand-intro .intro-mark.is-ready{
+ visibility:visible!important;
+ animation:tabimadeSynchronizedReveal 1.15s cubic-bezier(.2,.72,.2,1) .12s both!important;
+}
+#tabimade-brand-intro .intro-loader{
+ opacity:0!important;
+ animation:tabimadeSynchronizedReveal 1.05s cubic-bezier(.2,.72,.2,1) .12s both!important;
+}
+#tabimade-brand-intro .intro-loader span{
+ animation:tabimadeLoaderTravel 2.1s cubic-bezier(.45,.05,.25,.95) .2s infinite!important;
+}
+#tabimade-brand-intro .intro-loading-label{
+ opacity:0!important;
+ animation:tabimadeSynchronizedReveal 1.15s cubic-bezier(.2,.72,.2,1) .12s both!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #tabimade-brand-intro .intro-mark.is-ready,#tabimade-brand-intro .intro-loader,
+ #tabimade-brand-intro .intro-loading-label{
+  animation:none!important;opacity:1!important;filter:none!important;transform:none!important;
+ }
+}
+</style>
 </head>
 <body>
 
@@ -1053,7 +1082,7 @@ button:active,a:active,[role="button"]:active{-webkit-tap-highlight-color:transp
   if(mark.complete&&mark.naturalWidth>0)reveal();
  }else if(mark){mark.remove()}
  const finish=()=>{intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),850)};
- window.setTimeout(finish,4900);
+ window.setTimeout(finish,5900);
  intro.addEventListener('click',finish,{once:true});
 })();
 </script>
