@@ -430,6 +430,41 @@ body{background:#fbf6ed;color:#261d17}header{background:rgba(255,250,242,.94);bo
 #gate #authModeBtn{order:3}
 #gate #forgotPasswordBtn{order:4}
 </style>
+<style id="tabimade-synchronized-intro">
+/* Bring every intro element in together as one coordinated reveal. */
+@keyframes tabimadeSynchronizedReveal{
+  from{opacity:0;filter:blur(9px);transform:translate3d(0,9px,0)}
+  to{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
+}
+@keyframes tabimadeSynchronizedRule{
+  from{opacity:0;filter:blur(7px);transform:scaleX(.55)}
+  to{opacity:1;filter:blur(0);transform:scaleX(1)}
+}
+#tabimade-brand-intro .intro-mark.is-ready,
+#tabimade-brand-intro .intro-name,
+#tabimade-brand-intro .intro-tag,
+#tabimade-brand-intro .intro-motto,
+#tabimade-brand-intro .intro-loader,
+#tabimade-brand-intro .intro-loading-label{
+  animation:tabimadeSynchronizedReveal 1.05s cubic-bezier(.2,.72,.2,1) .12s both!important;
+}
+#tabimade-brand-intro .intro-rule{
+  animation:tabimadeSynchronizedRule 1.05s cubic-bezier(.2,.72,.2,1) .12s both!important;
+}
+#tabimade-brand-intro .intro-loader span{
+  animation:tabimadeLoaderTravel 2.1s cubic-bezier(.45,.05,.25,.95) .12s infinite!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #tabimade-brand-intro .intro-mark.is-ready,
+ #tabimade-brand-intro .intro-rule,
+ #tabimade-brand-intro .intro-name,
+ #tabimade-brand-intro .intro-tag,
+ #tabimade-brand-intro .intro-motto,
+ #tabimade-brand-intro .intro-loader,
+ #tabimade-brand-intro .intro-loading-label{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
+ #tabimade-brand-intro .intro-loader span{animation:none!important;transform:none!important;width:100%}
+}
+</style>
 </head>
 <body>
 
